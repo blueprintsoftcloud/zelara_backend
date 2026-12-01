@@ -73,13 +73,13 @@ const deductStock = async (
     // mongoose.ts's ProductVariant comment); only variant-less products still use it.
     const result = item.variantId
       ? await client.productVariant.updateMany({
-          where: { id: item.variantId, stock: { gte: item.quantity } },
-          data: { stock: { decrement: item.quantity } },
-        })
+        where: { id: item.variantId, stock: { gte: item.quantity } },
+        data: { stock: { decrement: item.quantity } },
+      })
       : await client.product.updateMany({
-          where: { id: item.productId, stock: { gte: item.quantity } },
-          data: { stock: { decrement: item.quantity } },
-        });
+        where: { id: item.productId, stock: { gte: item.quantity } },
+        data: { stock: { decrement: item.quantity } },
+      });
     if (result.count === 0) {
       throw new Error(`Insufficient stock for product ${item.productId}`);
     }
@@ -190,9 +190,9 @@ export const placeOrder = async (req: Request, res: Response) => {
 
     const eligibleItems = buyNowProductId
       ? cart.items.filter((i: any) =>
-          i.product.id === buyNowProductId &&
-          (!buyNowVariantId || i.variantId === buyNowVariantId),
-        )
+        i.product.id === buyNowProductId &&
+        (!buyNowVariantId || i.variantId === buyNowVariantId),
+      )
       : cart.items;
     if (eligibleItems.length === 0)
       return res.status(400).json({ message: "Product not found in cart" });
@@ -990,9 +990,9 @@ export const placeOrderPOD = async (req: Request, res: Response) => {
 
     const eligibleItems = buyNowProductId
       ? cart.items.filter((i: any) =>
-          i.product.id === buyNowProductId &&
-          (!buyNowVariantId || i.variantId === buyNowVariantId),
-        )
+        i.product.id === buyNowProductId &&
+        (!buyNowVariantId || i.variantId === buyNowVariantId),
+      )
       : cart.items;
 
     if (eligibleItems.length === 0)
@@ -1175,7 +1175,7 @@ export const placeOrderQR = async (req: Request, res: Response) => {
     if (typeof incomingAddress === "string") {
       try {
         incomingAddress = JSON.parse(incomingAddress);
-      } catch {}
+      } catch { }
     }
     const rawTxId = transactionId?.trim() ? transactionId.trim().replace(/[\s-]/g, "") : undefined;
     let trimmedTxId: string | undefined;
@@ -1226,9 +1226,9 @@ export const placeOrderQR = async (req: Request, res: Response) => {
 
     const eligibleItems = buyNowProductId
       ? cart.items.filter((i: any) =>
-          i.product.id === buyNowProductId &&
-          (!buyNowVariantId || i.variantId === buyNowVariantId),
-        )
+        i.product.id === buyNowProductId &&
+        (!buyNowVariantId || i.variantId === buyNowVariantId),
+      )
       : cart.items;
 
     if (eligibleItems.length === 0) {
@@ -2475,8 +2475,8 @@ export const searchCustomersForOrder = async (req: Request, res: Response) => {
       role: "CUSTOMER",
       $or: [
         { username: { $regex: q, $options: "i" } },
-        { email:    { $regex: q, $options: "i" } },
-        { phone:    { $regex: q, $options: "i" } },
+        { email: { $regex: q, $options: "i" } },
+        { phone: { $regex: q, $options: "i" } },
       ],
     })
       .select("id username email phone emailVerifiedAt posActivationRequired")
@@ -2720,9 +2720,9 @@ export const getProductsForAdminOrder = async (req: Request, res: Response) => {
     const productIds = products.map((p: any) => p.id);
     const variants = productIds.length
       ? await prisma.productVariant.findMany({
-          where: { productId: { in: productIds }, isActive: true },
-          orderBy: { createdAt: "asc" },
-        })
+        where: { productId: { in: productIds }, isActive: true },
+        orderBy: { createdAt: "asc" },
+      })
       : [];
     const variantsByProduct = new Map<string, any[]>();
     for (const v of variants) {
@@ -2867,8 +2867,8 @@ export const placeAdminOrder = async (req: Request, res: Response) => {
             isVerified: true,
             isActive: true,
             tokenVersion: 0,
-            emailVerifiedAt: null,
-            posActivationRequired: true,
+            emailVerifiedAt: new Date(),
+            posActivationRequired: false,
           },
           select: {
             id: true,
