@@ -71,7 +71,7 @@ This website is operated by ZELARA TRADING, operating under the trade name Zelar
 - Ownership and risk pass to you when the products are delivered to you or your nominated recipient.
 
 ## 7. Cancellations
-You may cancel an order free of charge before it is dispatched by contacting us. Once dispatched, the applicable return, exchange and refund process applies.
+Our website and account area do not provide an order-cancellation option. To request cancellation, contact us directly through the WhatsApp support number or Help Center as soon as possible. Cancellation may be possible if the order has not yet been dispatched. Once dispatched, the applicable return, exchange and refund process applies.
 
 ## 8. Returns, Exchanges and Refunds
 Please contact us before returning or exchanging a product. Return or exchange eligibility, timing and conditions may depend on the product, its condition and applicable consumer protection law.
